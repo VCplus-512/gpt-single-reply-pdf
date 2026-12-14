@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPT Single Reply to PDF</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui,-apple-system,"Segoe UI",sans-serif; --muted: color-mix(in srgb, CanvasText 68%, Canvas); }
+    body { width: 300px; margin: 0; padding: 16px; color: CanvasText; background: Canvas; }
+    h1 { margin: 0 0 12px; font-size: 15px; font-weight: 650; }
+    #status { border: 1px solid color-mix(in srgb, CanvasText 18%, transparent); border-radius: 9px; padding: 11px; font-size: 13px; line-height: 1.5; }
+    #detail { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+    button { width: 100%; margin-top: 12px; padding: 9px 10px; border: 0; border-radius: 8px; background: #2563eb; color: white; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    #rescan { color: CanvasText; background: color-mix(in srgb, CanvasText 8%, Canvas); }
+    button:not(:disabled):hover { filter: brightness(.93); }
+    #hint { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 11px; }
+    .language { position: relative; display: flex; align-items: center; color: CanvasText; }
+    .language svg { position: absolute; left: 9px; pointer-events: none; }
+    #language { font: 12px/1.4 system-ui, sans-serif; color: CanvasText; background: Canvas; cursor: pointer;
+      border: 1px solid color-mix(in srgb, CanvasText 22%, transparent); border-radius: 8px;
+      padding: 5px 6px 5px 29px; min-width: 168px; height: 32px; }
+    #language:hover { border-color: color-mix(in srgb, CanvasText 45%, transparent); }
+    :focus-visible { outline: 2px solid #568dff; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <h1 lang="en">GPT Single Reply to PDF · v1.2.8</h1>
+  <div role="status" aria-atomic="true">
+    <div id="status"></div>
+    <div id="detail"></div>
+  </div>
+  <button id="pick" type="button" disabled></button>
+  <p id="hint"></p>
+  <button id="rescan" type="button" disabled></button>
+  <footer>
+    <span lang="en">Designed by Jingwu.</span>
+    <div class="language">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+      </svg>
+      <select id="language" aria-label="语言">
+        <option id="automatic" value="auto">跟随浏览器</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+      </select>
+    </div>
+  </footer>
+  <script src="popup-locales.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

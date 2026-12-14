@@ -1,0 +1,12 @@
+# Release archives are distributed through GitHub Releases.
+/releases/
+/tmp/
+node_modules/
+test-results/
+playwright-report/
+*.pdf
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
